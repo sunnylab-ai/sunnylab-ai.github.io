@@ -46,20 +46,46 @@ footer{color:#a5b8d1;border-color:#93b6ff35}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:761px){.grid{grid-template-columns:repeat(2,1fr)}article p{max-width:54ch}}
 article:nth-child(4) .no:after{transform:rotate(45deg);border-radius:50% 4px;border-color:#8eeccb;box-shadow:5px 5px 0 -1px #142039,6px 6px #8eeccb}
+
+:root{--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+nav,.tag,h2,.stream,.no,.brand{font-family:var(--mono)}
+.brand{font-size:19px;font-weight:500;letter-spacing:-.05em}
+nav a:first-child:before{content:"./";color:#75deee}
+.tag{letter-spacing:0;text-transform:none;font-weight:400;font-size:clamp(13px,1.1vw,17px);gap:.65em}
+.tag:before{display:none}.tag b,h2 b{font-weight:400;color:#ffce62}
+h1{display:flex;align-items:baseline;gap:.16em;font-size:clamp(64px,8vw,122px)}
+h1:after{content:"";background:#9de9ff;width:.36em;height:.071em;margin-left:-.06em;animation:blink 1.3s step-end infinite}
+h2{letter-spacing:-.065em;font-size:clamp(24px,2.8vw,43px)}
+.no{letter-spacing:0;font-weight:400;text-transform:none;font-size:14px}
+.ribbon{position:relative;overflow:hidden;background:#0a1529;border-block:1px solid #7ba8c646}
+.stream{display:flex;width:max-content;animation:travel 44s linear infinite;color:#d2e2f7;font-size:16px}
+.stream div{display:flex;align-items:center;white-space:nowrap;height:66px}
+.stream span{display:flex;align-items:center;gap:30px;padding-right:30px}
+.stream span:after{content:"";width:7px;height:7px;border:1px solid #ffcb57;transform:rotate(45deg)}
+.stream span:nth-child(3n){color:#8de8ff}
+.ribbon:hover .stream,.paused .stream,.paused h1:after{animation-play-state:paused}
+#motion{position:absolute;right:0;top:0;height:100%;width:80px;border:none;background:linear-gradient(90deg,transparent,#0a1529 35%);color:#ffce62;cursor:pointer;font:700 16px var(--mono);padding-left:24px}
+#motion:focus-visible{outline:2px solid #ffce62;outline-offset:-4px}
+#research{border-top:0}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:0}}
+@keyframes travel{to{transform:translateX(-50%)}}
+@media(max-width:760px){.brand{font-size:16px}nav{font-size:12px;gap:12px}h1{font-size:clamp(48px,15vw,90px)}.stream div{height:52px}.stream{font-size:14px}.tag{font-size:12px}h2{font-size:clamp(22px,6vw,30px)}}
+@media(prefers-reduced-motion:reduce){.stream,h1:after{animation:none}.ribbon{overflow-x:auto}.stream div[aria-hidden]{display:none}#motion{display:none}}
 </style></head>
 <body>
-<div class="night"><header class="wrap"><a class="brand" href="./"><img src="sun.png" alt="">Sunny Lab</a><nav><a href="#research">Research</a><a href="https://github.com/sunnylab-ai">GitHub ↗</a></nav></header></div>
+<div class="night"><header class="wrap"><a class="brand" href="./"><img src="sun.png" alt="">sunny.lab</a><nav><a href="#research">Research</a><a href="https://github.com/sunnylab-ai">GitHub ↗</a></nav></header></div>
 <main>
 <div class="night"><div class="hero wrap">
-<div class="intro"><div class="tag">Artificial intelligence research</div><h1>Sunny <span>Lab</span></h1>
+<div class="intro"><div class="tag"><b>sunny@lab:~$</b> ./research --ai</div><h1>Sunny <span>Lab</span></h1>
 <p>Sunny Lab is an independent AI research lab. We build and evaluate AI agents and investigate how machine learning systems can use classical and quantum computers.</p>
 <a class="cta" href="https://github.com/sunnylab-ai">Explore our GitHub <span aria-hidden="true">↗</span></a></div>
 <canvas id="orbit" aria-hidden="true"></canvas></div></div>
-<section class="wrap" id="research"><h2>Research areas</h2>
-<div class="grid"><article><span class="no">01</span><h3>Machine learning</h3><p>We study how models adapt when the data they encounter differs from their training data.</p></article>
-<article><span class="no">02</span><h3>AI agents</h3><p>We develop agents that plan tasks, use tools and check their answers against evidence.</p></article>
-<article><span class="no">03</span><h3>Quantum computing</h3><p>We investigate how noise and circuit depth affect the reliability of quantum algorithms.</p></article>
-<article><span class="no">04</span><h3>Quantum machine learning</h3><p>We compare hybrid quantum models with classical baselines using the same data and compute budget.</p></article></div></section></main>
+<div class="ribbon"><div class="stream"><div><span>AI Agents</span><span>Machine Learning</span><span>Quantum Computing</span><span>Tool Use</span><span>Quantum Circuits</span><span>Model Evaluation</span><span>Hybrid Models</span><span>Agent Planning</span><span>Quantum Machine Learning</span><span>Neural Networks</span></div><div aria-hidden="true"><span>AI Agents</span><span>Machine Learning</span><span>Quantum Computing</span><span>Tool Use</span><span>Quantum Circuits</span><span>Model Evaluation</span><span>Hybrid Models</span><span>Agent Planning</span><span>Quantum Machine Learning</span><span>Neural Networks</span></div></div><button type="button" id="motion" aria-label="Pause animations">Ⅱ</button></div>
+<section class="wrap" id="research"><h2 aria-label="Research areas"><b>&gt;</b> research_areas</h2>
+<div class="grid"><article><span class="no">./machine_learning</span><h3>Machine learning</h3><p>We study how models adapt when the data they encounter differs from their training data.</p></article>
+<article><span class="no">./ai_agents</span><h3>AI agents</h3><p>We develop agents that plan tasks, use tools and check their answers against evidence.</p></article>
+<article><span class="no">./quantum_computing</span><h3>Quantum computing</h3><p>We investigate how noise and circuit depth affect the reliability of quantum algorithms.</p></article>
+<article><span class="no">./quantum_ml</span><h3>Quantum machine learning</h3><p>We compare hybrid quantum models with classical baselines using the same data and compute budget.</p></article></div></section></main>
 <footer class="wrap"><span>© Sunny Lab</span><a href="https://github.com/sunnylab-ai">Sunny Lab on GitHub ↗</a></footer><script>
 const el=document.querySelector('#orbit'),ctx=el.getContext('2d'),tau=Math.PI*2;
 let W,H,R,px=0,py=0,last=-100,visible=true;
@@ -112,7 +138,16 @@ function draw(t){
  }
  c.globalCompositeOperation='source-over';tracks(true);c.restore();
 }
-function loop(ms){if(visible&&!reduced.matches&&ms-last>33){last=ms;draw(ms/1000)}requestAnimationFrame(loop)}
+let frozen=false,offset=0,stopTime=0;
+const motion=document.querySelector('#motion');
+motion.onclick=()=>{
+ frozen=!frozen;
+ if(frozen)stopTime=performance.now();else offset+=performance.now()-stopTime;
+ document.body.classList.toggle('paused',frozen);
+ motion.textContent=frozen?'▶':'Ⅱ';
+ motion.setAttribute('aria-label',frozen?'Resume animations':'Pause animations');
+};
+function loop(ms){if(!frozen&&visible&&!reduced.matches&&ms-last>33){last=ms;draw((ms-offset)/1000)}requestAnimationFrame(loop)}
 new IntersectionObserver(entries=>visible=entries[0].isIntersecting).observe(el);
 window.addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
 window.addEventListener('resize',size);size();requestAnimationFrame(loop);
